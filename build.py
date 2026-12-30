@@ -357,8 +357,8 @@ def build():
   {acc(["Making notes", "Food pairing", "Technical sheet (PDF)"])}</div>
 </div></section>
 <section class="soft"><div class="wrap grid g2">
-  <div class="box row" style="align-items:flex-start;gap:24px">{img("Label artwork", 180, "max-width:180px")}<div class="stack"><span class="eyebrow">The label</span><h3>Artist name</h3><p class="muted">Line about the label art.</p><a class="link" href="07-artist-detail.html">Meet the artist</a></div></div>
-  <div class="box row" style="align-items:flex-start;gap:24px">{img("Grower portrait", 180, "max-width:180px")}<div class="stack"><span class="eyebrow">The fruit</span><h3>Grower / orchard name</h3><p class="muted">Line about where the fruit comes from.</p><a class="link" href="09-grower-detail.html">Meet the grower</a></div></div>
+  <div class="box row" style="align-items:flex-start;gap:24px">{img("Label artwork", 180, "max-width:180px")}<div class="stack"><span class="eyebrow">The label</span><h3>Artist name</h3><p class="muted">Line about the label art.</p></div></div>
+  <div class="box row" style="align-items:flex-start;gap:24px">{img("Grower portrait", 180, "max-width:180px")}<div class="stack"><span class="eyebrow">The fruit</span><h3>Grower / orchard name</h3><p class="muted">Line about where the fruit comes from.</p></div></div>
 </div></section>
 <section><div class="wrap stack lg"><h2>You might also like</h2><div class="grid g4 m2">
   {card("Bottle shot", "Product name", "Wine · 2025", "View", 260)}{card("Bottle shot", "Product name", "Cider · 2025", "View", 260)}
