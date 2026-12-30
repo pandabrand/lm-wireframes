@@ -194,7 +194,7 @@ def btn(t, kind="", href="#", icon=""):
 def card(label, title, body, link="Learn more", h=260, meta=""):
     m = f'<span class="eyebrow">{meta}</span>' if meta else ""
     return (f'<div class="card">{img(label, h)}{m}<h3>{title}</h3><p class="muted">{body}</p>'
-            f'<a class="link" href="#">{link} {I["chev_r"]}</a></div>')
+            + (f'<a class="link" href="#">{link} {I["chev_r"]}</a>' if link else "") + '</div>')
 
 def field(label, ph, icon="", state="", hint="", filled=False, area=False):
     h = f'<span class="hint">{hint}</span>' if hint else ""
@@ -364,7 +364,7 @@ def build():
 </div></div></section>""", "Wines & Ciders")
 
     # 06 Artists index
-    arts = "".join(card("Artist portrait / label art", "Artist name", "Medium · Location · Labels: Product A, Product B", "Meet the artist", 300) for _ in range(6))
+    arts = "".join(card("Artist portrait / label art", "Artist name", "Medium · Location · Labels: Product A, Product B", "", 300) for _ in range(6))
     page("06-artists", "Label Artists", S_ART, f"""
 <section class="tight"><div class="wrap split"><div class="stack"><span class="eyebrow">Our labels</span><h1>The artists behind our labels</h1>
 <p class="muted">Why we commission a different artist for each label, and how we pick them.</p></div>{img("Collage of labels", 360)}</div></section>
