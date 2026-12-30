@@ -611,16 +611,17 @@ def build():
     # 24 Newsletter states
     page("24-newsletter", "Newsletter Signup States", S_NEWS, f"""
 <section class="tight"><div class="wrap stack"><h2>Newsletter signup: entry points and states</h2>
-<p class="muted">Footer form on every page (see below), a popup after scroll / exit intent, and an inline block on the home page.</p></div></section>
+<p class="muted">Footer form on every page and a popup after scroll / exit intent. Both submit inline (no page reload) and show the states below in place.</p></div></section>
 <div class="modal-bg"><div class="modal"><div class="row between"><span class="eyebrow">Popup</span>{I["x"]}</div>{img("Photo: orchard", 180)}
 <h3>Get farm news &amp; new releases</h3><p class="muted">Harvest updates, events and first access to releases.</p>
 {field("Email", "you@example.com")}<div class="tags"><span class="tag on">Ciders</span><span class="tag on">Wines</span><span class="tag">Events</span><span class="tag">Cabin</span></div>
 {btn("Subscribe", "block")}<span class="small muted center">No spam. Unsubscribe any time.</span></div></div>
-<section><div class="wrap grid g3">
+<section><div class="wrap stack lg"><div class="stack"><h3>Inline submission states</h3><p class="muted">Used by the footer form and the popup. The message appears under the field without leaving the page.</p></div>
+<div class="grid g3">
   <div class="stack"><span class="eyebrow">Error</span>{field("Email", "you@exa", state="error", hint="Enter a valid email address.", filled=True)}{btn("Subscribe")}</div>
   <div class="stack"><span class="eyebrow">Already subscribed</span>{field("Email", "you@example.com", state="success", hint="You're already on the list. Thanks!", filled=True)}</div>
   <div class="stack"><span class="eyebrow">Success</span><div class="toast">{I["check"]}<span>Thanks! Check your inbox to confirm.</span></div></div>
-</div></section>""")
+</div></div></section>""")
 
     # 25 Contact us (form emails the LM team)
     page("25-contact", "Contact Us", S_CONTACT, f"""

@@ -30,6 +30,6 @@ Patrick Hand ships with Figma, so text keeps the kit's look after import.
 | Club (B2C) | 17 Club, 18 Application form, 19 Application Sent |
 | Trade availability (B2B) | 20 Trade Login, 21 Availability table, 22 Trade Enquiry (contact form) |
 | Stockists | 23 Stockists (simple list by area, no search or map) |
-| Newsletter | Footer form on every screen, 24 popup + error, already-subscribed and success states |
+| Newsletter | Footer form on every screen, 24 popup + error, already-subscribed and success states (footer and popup both submit inline) |
 | Contact (not in stories doc) | 25 Contact Us (form, success message, address and hours) |
 
