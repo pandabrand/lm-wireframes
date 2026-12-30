@@ -108,8 +108,13 @@ th{background:#F4F4F4;font-weight:400;font-size:16px;text-transform:uppercase;le
 footer.site{background:#F4F4F4;border-top:2px solid #000;padding:64px 64px 32px;display:flex;flex-direction:column;gap:48px}
 footer .top{display:flex;justify-content:space-between;gap:48px}
 footer .legal{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#5a5a5a}
-footer .signup{display:flex;gap:12px;margin-top:8px}
-footer .signup .input{width:360px}
+.signup{display:flex;gap:12px;margin-top:8px}
+.signup .input{width:360px}
+.signup.error .input{border-color:#C62828}
+.signup-msg{font-size:16px;color:#5a5a5a}
+.signup-msg.error{color:#C62828}
+.signup-msg.success{color:#1B7F4B}
+.fstate{background:#F4F4F4;border:2px solid #000;border-radius:8px;padding:24px}
 .center{text-align:center;align-items:center;margin-left:auto;margin-right:auto}
 .grid>*,.split>*,.stack>*{min-width:0}
 .img span{overflow-wrap:anywhere}
@@ -137,7 +142,7 @@ footer .signup .input{width:360px}
   .row.stack-m{flex-direction:column;align-items:stretch}
   footer.site{padding:40px 16px 24px;gap:32px}
   footer .top{flex-direction:column;gap:32px}
-  footer .signup{flex-direction:column}footer .signup .input{width:100%}
+  .signup{flex-direction:column}.signup .input{width:100%}
   footer .legal{flex-direction:column;align-items:flex-start;gap:12px}
 }
 </style></head>
@@ -156,6 +161,13 @@ footer .signup .input{width:360px}
   <div class="stack"><span class="eyebrow">Error</span><div class="field error"><label>Email</label><div class="input filled"><span>you@exa</span></div><span class="hint">Enter a valid email address.</span></div><a class="btn " href="#">Subscribe</a></div>
   <div class="stack"><span class="eyebrow">Already subscribed</span><div class="field success"><label>Email</label><div class="input filled"><span>you@example.com</span></div><span class="hint">You're already on the list. Thanks!</span></div></div>
   <div class="stack"><span class="eyebrow">Success</span><div class="toast"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Thanks! Check your inbox to confirm.</span></div></div>
+</div></div></section>
+<section class="soft"><div class="wrap stack lg"><div class="stack"><h3>Footer form states</h3><p class="muted">The same states in the footer layout. The message appears under the email field and button.</p></div>
+<div class="grid g2">
+  <div class="fstate stack" style="gap:12px"><span class="eyebrow">Default</span><h3>Get farm news &amp; new releases</h3><div class="signup "><div class="input"><span>Email address</span></div><a class="btn " href="#">Subscribe</a></div></div>
+  <div class="fstate stack" style="gap:12px"><span class="eyebrow">Error</span><h3>Get farm news &amp; new releases</h3><div class="signup error"><div class="input filled"><span>you@exa</span></div><a class="btn " href="#">Subscribe</a></div><span class="signup-msg error row" style="gap:6px">Enter a valid email address.</span></div>
+  <div class="fstate stack" style="gap:12px"><span class="eyebrow">Already subscribed</span><h3>Get farm news &amp; new releases</h3><div class="signup success"><div class="input filled"><span>you@example.com</span></div><a class="btn " href="#">Subscribe</a></div><span class="signup-msg success row" style="gap:6px">You're already on the list. Thanks!</span></div>
+  <div class="fstate stack" style="gap:12px"><span class="eyebrow">Success</span><h3>Get farm news &amp; new releases</h3><div class="signup success"><div class="input filled"><span>you@example.com</span></div><a class="btn " href="#">Subscribe</a></div><span class="signup-msg success row" style="gap:6px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg> Thanks! Check your inbox to confirm.</span></div>
 </div></div></section></main>
 <footer class="site">
 <div class="top">

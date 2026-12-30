@@ -146,8 +146,13 @@ th{background:#F4F4F4;font-weight:400;font-size:16px;text-transform:uppercase;le
 footer.site{background:#F4F4F4;border-top:2px solid #000;padding:64px 64px 32px;display:flex;flex-direction:column;gap:48px}
 footer .top{display:flex;justify-content:space-between;gap:48px}
 footer .legal{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#5a5a5a}
-footer .signup{display:flex;gap:12px;margin-top:8px}
-footer .signup .input{width:360px}
+.signup{display:flex;gap:12px;margin-top:8px}
+.signup .input{width:360px}
+.signup.error .input{border-color:#C62828}
+.signup-msg{font-size:16px;color:#5a5a5a}
+.signup-msg.error{color:#C62828}
+.signup-msg.success{color:#1B7F4B}
+.fstate{background:#F4F4F4;border:2px solid #000;border-radius:8px;padding:24px}
 .center{text-align:center;align-items:center;margin-left:auto;margin-right:auto}
 .grid>*,.split>*,.stack>*{min-width:0}
 .img span{overflow-wrap:anywhere}
@@ -175,7 +180,7 @@ footer .signup .input{width:360px}
   .row.stack-m{flex-direction:column;align-items:stretch}
   footer.site{padding:40px 16px 24px;gap:32px}
   footer .top{flex-direction:column;gap:32px}
-  footer .signup{flex-direction:column}footer .signup .input{width:100%}
+  .signup{flex-direction:column}.signup .input{width:100%}
   footer .legal{flex-direction:column;align-items:flex-start;gap:12px}
 }
 """
@@ -609,6 +614,12 @@ def build():
 <div class="grid g3">{cols}</div></div></section>""", "Stockists")
 
     # 24 Newsletter states
+    def fstate(name, val, state, msg):
+        filled = " filled" if state else ""
+        m = f'<span class="signup-msg {state} row" style="gap:6px">{msg}</span>' if msg else ""
+        return (f'<div class="fstate stack" style="gap:12px"><span class="eyebrow">{name}</span><h3>Get farm news &amp; new releases</h3>'
+                f'<div class="signup {state}"><div class="input{filled}"><span>{val}</span></div>{btn("Subscribe")}</div>{m}</div>')
+
     page("24-newsletter", "Newsletter Signup States", S_NEWS, f"""
 <section class="tight"><div class="wrap stack"><h2>Newsletter signup: entry points and states</h2>
 <p class="muted">Footer form on every page and a popup after scroll / exit intent. Both submit inline (no page reload) and show the states below in place.</p></div></section>
@@ -621,6 +632,13 @@ def build():
   <div class="stack"><span class="eyebrow">Error</span>{field("Email", "you@exa", state="error", hint="Enter a valid email address.", filled=True)}{btn("Subscribe")}</div>
   <div class="stack"><span class="eyebrow">Already subscribed</span>{field("Email", "you@example.com", state="success", hint="You're already on the list. Thanks!", filled=True)}</div>
   <div class="stack"><span class="eyebrow">Success</span><div class="toast">{I["check"]}<span>Thanks! Check your inbox to confirm.</span></div></div>
+</div></div></section>
+<section class="soft"><div class="wrap stack lg"><div class="stack"><h3>Footer form states</h3><p class="muted">The same states in the footer layout. The message appears under the email field and button.</p></div>
+<div class="grid g2">
+  {fstate("Default", "Email address", "", "")}
+  {fstate("Error", "you@exa", "error", "Enter a valid email address.")}
+  {fstate("Already subscribed", "you@example.com", "success", "You're already on the list. Thanks!")}
+  {fstate("Success", "you@example.com", "success", f'{I["check"]} Thanks! Check your inbox to confirm.')}
 </div></div></section>""")
 
     # 25 Contact us (form emails the LM team)
