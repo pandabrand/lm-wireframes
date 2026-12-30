@@ -145,8 +145,6 @@ th{background:#F4F4F4;font-weight:400;font-size:16px;text-transform:uppercase;le
 .rel{position:relative}
 footer.site{background:#F4F4F4;border-top:2px solid #000;padding:64px 64px 32px;display:flex;flex-direction:column;gap:48px}
 footer .top{display:flex;justify-content:space-between;gap:48px}
-footer .cols{display:flex;gap:72px}
-footer .cols div{display:flex;flex-direction:column;gap:8px}
 footer .legal{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#5a5a5a}
 footer .signup{display:flex;gap:12px;margin-top:8px}
 footer .signup .input{width:360px}
@@ -177,14 +175,14 @@ footer .signup .input{width:360px}
   .row.stack-m{flex-direction:column;align-items:stretch}
   footer.site{padding:40px 16px 24px;gap:32px}
   footer .top{flex-direction:column;gap:32px}
-  footer .cols{flex-direction:column;gap:28px}
   footer .signup{flex-direction:column}footer .signup .input{width:100%}
   footer .legal{flex-direction:column;align-items:flex-start;gap:12px}
 }
 """
 
 NAV = [("Wines & Ciders", "04-products.html"), ("The Farm", "02-about-farm.html"), ("Visit", "10-visit.html"),
-       ("Stay", "13-cabin.html"), ("Club", "17-club.html"), ("Stockists", "23-stockists.html")]
+       ("Stay", "13-cabin.html"), ("Club", "17-club.html"), ("Stockists", "23-stockists.html"),
+       ("Wholesale", "21-trade-availability.html")]
 
 # ---------- building blocks ----------
 def img(label, h=320, extra=""):
@@ -248,11 +246,6 @@ FOOTER = f"""<footer class="site">
     <p class="muted">Harvest updates, events and club releases. About once a month.</p>
     <div class="signup"><div class="input"><span>Email address</span></div>{btn("Subscribe")}</div>
   </div>
-  <div class="cols">
-    <div><span class="eyebrow">Explore</span><a href="04-products.html">Wines &amp; Ciders</a><a href="02-about-farm.html">The Farm</a><a href="06-artists.html">Label Artists</a><a href="08-growers.html">Growers</a></div>
-    <div><span class="eyebrow">Visit</span><a href="10-visit.html">Tours &amp; Tastings</a><a href="03-farm-tour.html">Farm Tour</a><a href="13-cabin.html">Stay in the Cabin</a></div>
-    <div><span class="eyebrow">Find our wines</span><a href="17-club.html">Wine &amp; Cider Club</a><a href="23-stockists.html">Find a Stockist</a><a href="20-trade-login.html">Trade Availability</a></div>
-  </div>
 </div>
 <div class="legal"><span>© Las Mujeres · Farm address · Tasting room hours</span><span class="row">{I["insta"]}{I["fb"]}</span></div>
 </footer>"""
@@ -299,36 +292,6 @@ def build():
   {img("Hero image: orchard, vineyard or cellar", 560)}
   <div class="row between stack-m"><h1>Wine &amp; cider from<br>our family farm</h1>
   <div class="row">{btn("Explore wines & ciders", "", "04-products.html")}</div></div>
-</div></section>
-<section><div class="wrap split">
-  {img("Photo: the farm / founders", 420)}
-  <div class="stack"><span class="eyebrow">The farm</span><h2>Short intro to Las Mujeres: who we are, where we farm, how we make.</h2>
-  <p class="muted">Two or three sentences on the land, the people and the approach. Links through to the full story.</p>
-  {btn("Our story", "outline", "02-about-farm.html")}</div>
-</div></section>
-<section class="soft"><div class="wrap stack lg">
-  <div class="row between"><h2>Wines &amp; ciders</h2>{btn("See all", "ghost", "04-products.html", I["chev_r"])}</div>
-  <div class="grid g4 m2">
-    {card("Bottle shot", "Product name", "Cider · Vintage · Style", "View", 300)}
-    {card("Bottle shot", "Product name", "Wine · Vintage · Style", "View", 300)}
-    {card("Bottle shot", "Product name", "Cider · Vintage · Style", "View", 300)}
-    {card("Bottle shot", "Product name", "Wine · Vintage · Style", "View", 300)}
-  </div>
-</div></section>
-<section><div class="wrap grid g3">
-  {card("Photo: tasting room", "Tours &amp; tastings", "Walk the orchard and taste the current releases with us.", "Request a visit")}
-  {card("Photo: the cabin", "Stay in the cabin", "Wake up on the farm. Book a night or a weekend.", "Check dates")}
-  {card("Photo: club shipment", "Wine &amp; cider club", "Seasonal shipments, member pricing and events.", "Join the club")}
-</div></section>
-<section class="soft"><div class="wrap split">
-  <div class="stack"><span class="eyebrow">Meet the makers</span><h2>The artists behind our labels and the growers behind our fruit.</h2>
-  <div class="row">{btn("Label artists", "outline", "06-artists.html")}{btn("Our growers", "outline", "08-growers.html")}</div></div>
-  <div class="grid g2">{img("Label art", 260)}{img("Grower portrait", 260)}</div>
-</div></section>
-<section><div class="wrap split">
-  <div class="stack"><h2>Where to find Las Mujeres</h2><p class="muted">Shops, restaurants and bars that pour our wines and ciders.</p>
-  <div class="row">{btn("See all stockists", "", "23-stockists.html")}</div></div>
-  <div class="img" style="min-height:300px">{I["pin_big"]}<span>Map preview</span></div>
 </div></section>""")
 
     # 02 About the farm
@@ -611,7 +574,7 @@ def build():
 <div class="box stack lg selected"><h3>Log in</h3>{field("Email", "")}{field("Password", "", I["lock"])}
 <div class="row between">{check("Remember me")}<a class="small" href="#" style="text-decoration:underline">Forgot password?</a></div>
 {btn("Log in", "block", "21-trade-availability.html")}<div class="divider"></div>
-<span class="small">New trade customer?</span>{btn("Request a trade account", "outline block", "22-trade-enquiry.html")}</div></div></section>""")
+<span class="small">New trade customer?</span>{btn("Request a trade account", "outline block", "22-trade-enquiry.html")}</div></div></section>""", "Wholesale")
 
     # 21 Availability
     rows = [("Product name", "Cider", "2025", "120 cs", "In stock"), ("Product name", "Cider", "2024", "40 cs", "In stock"),
@@ -623,7 +586,7 @@ def build():
 <div class="row between stack-m"><div class="stack" style="gap:4px"><h1>Current availability</h1><span class="muted small">Updated today at 9:00</span></div>
 <div class="row">{btn("Download PDF", "outline", "#", I["download"])}{btn("Download CSV", "outline", "#", I["download"])}</div></div>
 <table><thead><tr><th>Product</th><th class="hide-m">Type</th><th>Vintage</th><th>Available</th><th>Status</th></tr></thead><tbody>{trs}</tbody></table>
-<div class="box stack" style="max-width:560px"><h3>Questions?</h3><p class="small muted">Orders, pricing, samples or anything else. Send us a message and we will get back to you.</p>{btn("Contact us", "outline", "22-trade-enquiry.html")}</div></div></section>""")
+<div class="box stack" style="max-width:560px"><h3>Questions?</h3><p class="small muted">Orders, pricing, samples or anything else. Send us a message and we will get back to you.</p>{btn("Contact us", "outline", "22-trade-enquiry.html")}</div></div></section>""", "Wholesale")
 
     # 22 Trade enquiry (form emails the LM team)
     page("22-trade-enquiry", "Trade Enquiry", S_B2B, f"""
@@ -636,7 +599,7 @@ def build():
 <div class="box soft stack"><h3>What happens next</h3>{how(["Send your message", "The LM team replies by email"])}
 <span class="small muted">Form emails the LM team.</span>
 <div class="divider"></div><span class="small">Prefer to write? <u>trade@ email address</u></span></div></div>
-<div class="row between">{btn("Back", "ghost", "21-trade-availability.html")}{btn("Send message", "", "#")}</div></div></section>""")
+<div class="row between">{btn("Back", "ghost", "21-trade-availability.html")}{btn("Send message", "", "#")}</div></div></section>""", "Wholesale")
 
     # 23 Stockists
     def row(t):
