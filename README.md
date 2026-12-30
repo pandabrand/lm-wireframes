@@ -3,7 +3,7 @@
 Low-fi wireframes for the 11 user stories in `Stuff for Fred/Other Stuff/User Stories.docx`, styled like the Paper Wireframe Kit (Patrick Hand, 2px black strokes, kit button and field shapes).
 
 - `index.html`: every screen, grouped by user story. Open it in a browser to click through.
-- `screens/*.html`: 24 standalone, responsive screens. Each has a green user-story note at the top that you can delete after import.
+- `screens/*.html`: 25 standalone, responsive screens. Each has a green user-story note at the top that you can delete after import.
 - `build.py`: generates the screens. Edit the copy or layout there, then run `python3 build.py`.
 
 ## Import into Figma (html.to.design)
@@ -31,4 +31,5 @@ Patrick Hand ships with Figma, so text keeps the kit's look after import.
 | Trade availability (B2B) | 20 Trade Login, 21 Availability table, 22 Trade Enquiry (contact form) |
 | Stockists | 23 Stockists (simple list by area, no search or map) |
 | Newsletter | Footer form on every screen, 24 popup + error, already-subscribed and success states |
+| Contact (not in stories doc) | 25 Contact Us (form, success message, address and hours) |
 

@@ -182,7 +182,8 @@ footer .signup .input{width:360px}
 
 NAV = [("Wines & Ciders", "04-products.html"), ("The Farm", "02-about-farm.html"), ("Visit", "10-visit.html"),
        ("Stay", "13-cabin.html"), ("Club", "17-club.html"), ("Stockists", "23-stockists.html"),
-       ("Wholesale", "21-trade-availability.html")]
+       ("Wholesale", "21-trade-availability.html"),
+       ("Contact", "25-contact.html")]
 
 # ---------- building blocks ----------
 def img(label, h=320, extra=""):
@@ -280,6 +281,7 @@ S_BOOK = "As a visitor to the LM website, I want to book a tour or tasting."
 S_NEWS = "As a visitor to the LM website, I want to sign up for the newsletter."
 S_CABIN = "As a visitor to the LM website, I want to book a stay in the LM cabin (promo codes for special guests needed)."
 S_STOCK = "As a visitor to the LM website, I want to find a stockist."
+S_CONTACT = "As a visitor to the LM website, I want to get in touch with the LM team. (Not in the user stories doc.)"
 S_HOME = "Entry point for all stories: farm, products, visit, stay, club, stockists, newsletter."
 
 
@@ -385,11 +387,10 @@ def build():
 <section><div class="wrap row between">{btn("Previous artist", "outline", "#")}{btn("Next artist", "outline", "#", I["chev_r"])}</div></section>""", "Wines & Ciders")
 
     # 08 Growers index
-    grows = "".join(card("Grower portrait / orchard", "Grower or farm name", "Location · Fruit: apples / grapes · Since 20XX", "Meet the grower", 300) for _ in range(6))
+    grows = "".join(card("Grower portrait / orchard", "Grower or farm name", "Location · Fruit: apples / grapes · Since 20XX", "", 300) for _ in range(6))
     page("08-growers", "Growers", S_GROW, f"""
-<section class="tight"><div class="wrap split"><div class="stack"><span class="eyebrow">Our growers</span><h1>The farmers we work with</h1>
-<p class="muted">Our own fruit plus partner growers. How we choose them and work together.</p></div>
-<div class="img" style="min-height:360px">{I["pin_big"]}<span>Map of grower locations</span></div></div></section>
+<section class="tight"><div class="wrap"><div class="stack"><span class="eyebrow">Our growers</span><h1>The farmers we work with</h1>
+<p class="muted">Our own fruit plus partner growers. How we choose them and work together.</p></div></div></section>
 <section><div class="wrap grid g3">{grows}</div></section>""", "The Farm")
 
     # 09 Grower detail
@@ -620,6 +621,23 @@ def build():
   <div class="stack"><span class="eyebrow">Already subscribed</span>{field("Email", "you@example.com", state="success", hint="You're already on the list. Thanks!", filled=True)}</div>
   <div class="stack"><span class="eyebrow">Success</span><div class="toast">{I["check"]}<span>Thanks! Check your inbox to confirm.</span></div></div>
 </div></section>""")
+
+    # 25 Contact us (form emails the LM team)
+    page("25-contact", "Contact Us", S_CONTACT, f"""
+<section class="tight"><div class="wrap stack lg"><span class="eyebrow">Get in touch</span><h1>Contact us</h1>
+<p class="muted">Questions about our wines and ciders, the farm, visits or the cabin. We reply by email.</p>
+<div class="split wide"><div class="stack lg">
+<div class="grid g2">{field("Name", "")}{field("Email", "")}</div>
+{select("Topic", "Select a topic")}
+{field("Message", "How can we help?", area=True)}
+<div class="row">{btn("Send message", "", "#")}</div>
+<div class="toast">{I["check"]}<span>Thanks! We'll get back to you by email.</span></div></div>
+<div class="box soft stack"><h3>Find us</h3>
+<span class="small">Farm address<br>Street, town, postcode</span>
+<div class="divider"></div><h3>Tasting room hours</h3><span class="small">Days and times</span>
+<div class="divider"></div><span class="small">Email: <u>hello@ email address</u><br>Phone: phone number</span>
+<span class="small muted">Trade customers: use the <a href="22-trade-enquiry.html"><u>trade enquiry form</u></a>.</span></div></div>
+</div></section>""", "Contact")
 
     write_index()
 
