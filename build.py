@@ -305,11 +305,7 @@ def build():
   {card("Photo: vineyard", "The vineyard", "Grapes, soils, climate.", "See the wines")}
   {card("Photo: cellar", "The cellar", "Low-intervention methods, fermentation, aging.", "See the ciders")}
 </div></div></section>
-<section><div class="wrap stack lg"><h2>The people</h2><div class="grid g4 m2">
-  {card("Portrait", "Name", "Role on the farm", "Read more", 260)}{card("Portrait", "Name", "Role on the farm", "Read more", 260)}
-  {card("Portrait", "Name", "Role on the farm", "Read more", 260)}{card("Portrait", "Name", "Role on the farm", "Read more", 260)}
-</div></div></section>
-<section class="soft"><div class="wrap split"><div class="stack"><h2>See it for yourself</h2>
+<section><div class="wrap split"><div class="stack"><h2>See it for yourself</h2>
 <p class="muted">Take the visual tour online, or come and walk the farm with us.</p>
 <div class="row">{btn("Take the farm tour", "", "03-farm-tour.html")}{btn("Book a visit", "outline", "10-visit.html")}</div></div>
 {img("Photo: visitors in the orchard", 340)}</div></section>""", "The Farm")
