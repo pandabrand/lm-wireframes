@@ -303,7 +303,7 @@ def build():
 <section><div class="wrap split">{img("Archive / founders photo", 420)}
 <div class="stack"><h2>How it started</h2><p class="muted">History of the land and the people. Two or three short paragraphs.</p></div></div></section>
 <section class="soft"><div class="wrap stack lg"><h2>How we farm</h2><div class="grid g3">
-  {card("Photo: orchard", "The orchard", "Varieties, practices, organic / regenerative notes.", "Meet the growers")}
+  {card("Photo: orchard", "The orchard", "Varieties, practices, organic / regenerative notes.", "")}
   {card("Photo: vineyard", "The vineyard", "Grapes, soils, climate.", "See the wines")}
   {card("Photo: cellar", "The cellar", "Low-intervention methods, fermentation, aging.", "See the ciders")}
 </div></div></section>
